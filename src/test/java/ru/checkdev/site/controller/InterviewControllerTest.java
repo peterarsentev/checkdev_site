@@ -16,7 +16,7 @@ import ru.checkdev.site.domain.Breadcrumb;
 import ru.checkdev.site.dto.*;
 import ru.checkdev.site.enums.StatusInterview;
 import ru.checkdev.site.service.*;
-import ru.checkdev.site.service.EurekaUriProvider;
+import ru.checkdev.site.service.ServiceUriProvider;
 
 import java.util.*;
 import java.util.stream.IntStream;
@@ -50,7 +50,7 @@ public class InterviewControllerTest {
     @MockBean
     private FeedbackService feedbackService;
     @MockBean
-    private EurekaUriProvider uriProvider;
+    private ServiceUriProvider uriProvider;
 
     @Test
     public void whenShowDetails() throws Exception {

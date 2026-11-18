@@ -8,7 +8,7 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
 import ru.checkdev.site.SiteSrv;
 import ru.checkdev.site.domain.Breadcrumb;
-import ru.checkdev.site.service.EurekaUriProvider;
+import ru.checkdev.site.service.ServiceUriProvider;
 
 import java.util.List;
 
@@ -22,7 +22,7 @@ class CategoriesControllerTest {
     @Autowired
     private MockMvc mockMvc;
     @MockBean
-    private EurekaUriProvider uriProvider;
+    private ServiceUriProvider uriProvider;
 
     @Test
     void whenShowCategoriesWithoutUserInfo() throws Exception {

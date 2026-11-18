@@ -1,62 +1,20 @@
-<div th:fragment="header" xmlns:th="http://www.w3.org/1999/xhtml">
-    <nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
-        <div class="container">
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarSupportedContent"
-                    aria-controls="navbarSupportedContent"
-                    aria-expanded="false"
-                    aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav me-auto mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link" th:classappend="${'categories' == current_page ? 'active' : ''}"
-                           aria-current="page" th:href="@{/categories/}">Категории</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" th:classappend="${'interviews' == current_page ? 'active' : ''}"
-                           aria-current="page" th:href="@{/interviews/}">Собеседования</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" th:classappend="${'profiles' == current_page ? 'active' : ''}"
-                           aria-current="page" th:href="@{/profiles/}">Профили</a>
-                    </li>
-                    <li class="nav-item" th:if="${userInfo != null}">
-                        <a class="nav-link" th:classappend="${'messages' == current_page ? 'active' : ''}"
-                           aria-current="page" th:href="@{/messages/}">Сообщения
-                            <span th:if="${userInfo != null &&
-                    innerMessages != null && innerMessages.size > 0}"
-                                  class="badge rounded-pill bg-success"
-                                  th:text="${innerMessages.size}"></span>
-                        </a>
-                    </li>
-                    <li class="nav-item" th:if="${userInfo != null}">
-                        <a class="nav-link" th:href="@{/persons/}">
-                        <span th:text="${userInfo.username != null} ? ${userInfo.username} : ${userInfo.email}">
-                        </span>
-                        </a>
-                    </li>
-                    <li class="nav-item" th:if="${userInfo != null}">
-                        <a class="nav-link" th:href="@{/logout}">Выйти</a></li>
-                    <li class="nav-item" th:if="${userInfo == null}">
-                        <a class="nav-link" th:href="@{/login}">
-                            Войти
-                        </a>
-                    </li>
-                </ul>
-            </div>
+<header class="cd-header" th:fragment="header" xmlns:th="http://www.thymeleaf.org">
+    <link rel="stylesheet" th:href="@{/css/checkdev.css(v=2)}">
+    <script defer th:src="@{/js/checkdev.js(v=2)}"></script>
+    <a class="cd-skip" href="#main">Перейти к содержимому</a>
+    <div class="cd-wrap cd-nav">
+        <a class="cd-brand" th:href="@{/}" aria-label="CheckDev — главная"><span class="cd-brand-mark" aria-hidden="true">&lt;/&gt;</span><span>CheckDev<span>.</span></span></a>
+        <nav class="cd-navlinks" aria-label="Основная навигация">
+            <a th:href="@{/#how-it-works}">Как это работает</a>
+            <a th:href="@{/#practice}">Практика</a>
+            <a th:href="@{/profiles/}">Участники</a>
+        </nav>
+        <div class="cd-navactions">
+            <a th:if="${userInfo == null}" th:href="@{/login}">Войти</a>
+            <a class="cd-btn" th:if="${userInfo == null}" th:href="@{/registration}">Создать аккаунт <span aria-hidden="true">↗</span></a>
+            <a class="cd-user-name" th:if="${userInfo != null}" th:href="@{/account}" th:text="${userInfo.username}"></a>
+            <a class="cd-btn cd-btn-light" th:if="${userInfo != null}" th:href="@{/logout}">Выйти</a>
         </div>
-    </nav>
-    <div class="container">
-        <div class="px-2 pt-2">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb">
-                    <li th:each="breadcrumb: ${breadcrumbs}" class="breadcrumb-item">
-                        <a th:href="${breadcrumb.url}" th:text="${breadcrumb.name}"></a>
-                    </li>
-                </ol>
-            </nav>
-        </div>
+        <details class="cd-mobile"><summary aria-label="Открыть меню">☰</summary><nav aria-label="Мобильная навигация"><a th:href="@{/#how-it-works}">Как это работает</a><a th:href="@{/#practice}">Практика</a><a th:href="@{/profiles/}">Участники</a><a th:if="${userInfo == null}" th:href="@{/registration}">Создать аккаунт</a><a th:if="${userInfo != null}" th:href="@{/account}">Мой аккаунт</a><a th:if="${userInfo != null}" th:href="@{/logout}">Выйти</a></nav></details>
     </div>
-</div>
+</header>

@@ -8,7 +8,7 @@ import ru.checkdev.site.util.RestAuthCall;
 @RequiredArgsConstructor
 public class MessageService {
 
-    private final EurekaUriProvider uriProvider;
+    private final ServiceUriProvider uriProvider;
     private static final String SERVICE_ID = "notification";
     private static final String DIRECT = "/messages/";
 

@@ -15,7 +15,7 @@ import java.nio.charset.StandardCharsets;
 @RequiredArgsConstructor
 public class ExamService {
 
-    private final EurekaUriProvider uriProvider;
+    private final ServiceUriProvider uriProvider;
     private static final String SERVICE_ID = "generator";
     private static final String DIRECT = "/exam/";
 

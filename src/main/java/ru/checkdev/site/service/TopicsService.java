@@ -20,7 +20,7 @@ import java.util.stream.Collectors;
 public class TopicsService {
 
     private final InterviewsService interviewsService;
-    private final EurekaUriProvider uriProvider;
+    private final ServiceUriProvider uriProvider;
     private final WebClientTopicCall webClientTopicCall;
     private static final String SERVICE_ID = "desc";
     private static final String DIRECT_SINGLE = "/topic/";

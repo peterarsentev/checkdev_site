@@ -12,7 +12,7 @@ import ru.checkdev.site.dto.ProfileWithApprovedInterviewsDTO;
 import ru.checkdev.site.dto.UserInfoDTO;
 import ru.checkdev.site.dto.UsersApprovedInterviewsDTO;
 import ru.checkdev.site.service.AuthService;
-import ru.checkdev.site.service.EurekaUriProvider;
+import ru.checkdev.site.service.ServiceUriProvider;
 import ru.checkdev.site.service.ProfilesService;
 import ru.checkdev.site.service.WisherService;
 
@@ -45,7 +45,7 @@ class ProfilesControllerTest {
     @MockBean
     private AuthService authService;
     @MockBean
-    private EurekaUriProvider uriProvider;
+    private ServiceUriProvider uriProvider;
 
     @Test
     void whenGetProfileByIdThenReturnPageProfileView() throws Exception {

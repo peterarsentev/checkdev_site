@@ -1,0 +1,11 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Мой аккаунт — CheckDev</title><link rel="stylesheet" th:href="@{/css/checkdev.css(v=2)}"></head>
+<body class="cd-page"><div th:replace="fragments/header :: header"></div>
+<main id="main" class="cd-wrap cd-account">
+    <div class="cd-eyebrow"><span class="cd-dot"></span> Личный кабинет</div><h1>С возвращением, <span th:text="${account.username}"></span>.</h1><p>Хороший момент, чтобы сделать ещё один шаг вперёд.</p>
+    <div class="cd-profile">
+        <section class="cd-profile-card"><div class="cd-profile-identity"><span class="cd-avatar cd-avatar-green" aria-hidden="true" th:text="${#strings.substring(account.username, 0, 1)}"></span><div><h2 th:text="${account.username}"></h2><p>Вы вошли в аккаунт</p></div></div><dl><div><dt>Email</dt><dd th:text="${account.email}"></dd></div><div><dt>ID участника</dt><dd th:text="${account.id}"></dd></div></dl></section>
+        <section class="cd-profile-card cd-next"><span class="cd-eyebrow">Ваш следующий шаг ↗</span><h2>Всё начинается<br>с одной попытки.</h2><p>Посмотрите доступные направления и собеседования. Найдите то, что хочется попробовать.</p><a class="cd-btn" th:href="@{/#practice}">Перейти к практике <span aria-hidden="true">↗</span></a></section>
+    </div>
+    <a class="cd-account-logout" th:href="@{/logout}">Выйти из аккаунта</a>
+</main><div th:replace="fragments/footer :: footer"></div></body></html>

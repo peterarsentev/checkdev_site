@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.reactive.function.client.WebClient;
-import ru.checkdev.site.service.EurekaUriProvider;
+import ru.checkdev.site.service.ServiceUriProvider;
 
 /**
  * CheckDev пробное собеседование
@@ -17,7 +17,7 @@ import ru.checkdev.site.service.EurekaUriProvider;
 @RequiredArgsConstructor
 public class WebClientAuthConfig {
 
-    private final EurekaUriProvider uriProvider;
+    private final ServiceUriProvider uriProvider;
     private static final String SERVICE_ID = "auth";
 
     @Bean

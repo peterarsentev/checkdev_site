@@ -34,7 +34,7 @@ public class FeedbackServiceWebClient implements FeedbackService {
     public FeedbackServiceWebClient(
             InterviewService interviewService,
             NotificationService notificationService,
-            EurekaUriProvider uriProvider) {
+            ServiceUriProvider uriProvider) {
         this.webClientFeedback = WebClient.create(uriProvider.getUri(SERVICE_ID));
         this.interviewService = interviewService;
         this.notificationService = notificationService;

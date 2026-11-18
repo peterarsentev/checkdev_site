@@ -22,7 +22,7 @@ import java.util.List;
 public class InterviewService {
 
     private final ProfilesService profilesService;
-    private final EurekaUriProvider uriProvider;
+    private final ServiceUriProvider uriProvider;
     private static final String SERVICE_ID = "mock";
     private static final String DIRECT = "/interview/";
 

@@ -12,7 +12,7 @@ import ru.checkdev.site.SiteSrv;
 import ru.checkdev.site.domain.Breadcrumb;
 import ru.checkdev.site.dto.CredentialDTO;
 import ru.checkdev.site.service.AuthService;
-import ru.checkdev.site.service.EurekaUriProvider;
+import ru.checkdev.site.service.ServiceUriProvider;
 
 import java.util.List;
 import java.util.Map;
@@ -39,7 +39,7 @@ class LoginControllerTest {
     @MockBean
     private AuthService authService;
     @MockBean
-    private EurekaUriProvider uriProvider;
+    private ServiceUriProvider uriProvider;
 
     private LoginController loginController;
 
@@ -63,7 +63,7 @@ class LoginControllerTest {
         catDTO.setPassword("pass");
         var isLogin = "12345678";
         when(authService.token(
-                Map.of("username", catDTO.getEmail(),
+                Map.of("email", catDTO.getEmail(),
                         "password", catDTO.getPassword())))
                 .thenReturn(isLogin);
         this.mockMvc.perform(post("/signIn")
@@ -73,7 +73,7 @@ class LoginControllerTest {
                         .param("password", "pass"))
                 .andDo(print())
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/"));
+                .andExpect(redirectedUrl("/account"));
     }
 
     @Test
@@ -83,7 +83,7 @@ class LoginControllerTest {
         catDTO.setPassword("pass");
         var isLogin = "12345678";
         when(authService.token(
-                Map.of("username", catDTO.getEmail(),
+                Map.of("email", catDTO.getEmail(),
                         "password", catDTO.getPassword())))
                 .thenReturn(isLogin);
         this.mockMvc.perform(post("/signIn")
@@ -102,7 +102,7 @@ class LoginControllerTest {
         catDTO.setEmail("email");
         catDTO.setPassword("pass");
         when(authService.token(
-                Map.of("username", catDTO.getEmail(),
+                Map.of("email", catDTO.getEmail(),
                         "password", catDTO.getPassword())))
                 .thenReturn("");
         this.mockMvc.perform(post("/signIn")
@@ -119,7 +119,7 @@ class LoginControllerTest {
         this.mockMvc.perform(get("/logout"))
                 .andDo(print())
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/"));
+                .andExpect(redirectedUrl("/login"));
     }
 
     @Test
@@ -128,7 +128,7 @@ class LoginControllerTest {
         request.getSession().setAttribute("token", 123456);
         var actualPage = loginController.logout(request);
         String token = (String) request.getSession().getAttribute("token");
-        assertThat(actualPage).isEqualTo("redirect:/");
+        assertThat(actualPage).isEqualTo("redirect:/login");
         assertThat(token).isNull();
     }
 
@@ -141,4 +141,47 @@ class LoginControllerTest {
                 .andExpect(model().attribute("breadcrumbs", breadcrumbs))
                 .andExpect(view().name("registration"));
     }
+    @Test
+    void registrationSubmitsToAuthAndRedirectsToLogin() throws Exception {
+        mockMvc.perform(post("/registration").param("username", "Анна").param("email", "anna@example.com")
+                        .param("password", "test-password").param("privacy", "true"))
+                .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/login?registered=true"));
+        org.mockito.Mockito.verify(authService).register("Анна", "anna@example.com", "test-password", true);
+    }
+
+    @Test
+    void duplicateRegistrationShowsErrorWithoutEchoingPassword() throws Exception {
+        org.mockito.Mockito.doThrow(new org.springframework.web.client.HttpClientErrorException(
+                org.springframework.http.HttpStatus.CONFLICT)).when(authService)
+                .register("Анна", "anna@example.com", "test-password", true);
+        var result = mockMvc.perform(post("/registration").param("username", "Анна")
+                        .param("email", "anna@example.com").param("password", "test-password").param("privacy", "true"))
+                .andExpect(status().isConflict()).andExpect(view().name("registration")).andReturn();
+        assertThat(result.getResponse().getContentAsString()).doesNotContain("test-password");
+    }
+
+    @Test
+    void accountRequiresTokenAndDisplaysCurrentAuthUser() throws Exception {
+        mockMvc.perform(get("/account")).andExpect(redirectedUrl("/login"));
+        var user = new ru.checkdev.site.dto.UserInfoDTO();
+        user.setId(42);
+        user.setUsername("Анна");
+        user.setEmail("anna@example.com");
+        user.setRoles(List.of());
+        when(authService.userInfo("valid-jwt")).thenReturn(user);
+        mockMvc.perform(get("/account").sessionAttr("token", "valid-jwt"))
+                .andExpect(status().isOk()).andExpect(view().name("account"))
+                .andExpect(model().attribute("account", user));
+    }
+
+    @Test
+    void expiredTokenClearsSiteSession() throws Exception {
+        when(authService.userInfo("expired-jwt")).thenThrow(
+                org.springframework.web.client.HttpClientErrorException.create(
+                        org.springframework.http.HttpStatus.UNAUTHORIZED, "Unauthorized",
+                        org.springframework.http.HttpHeaders.EMPTY, new byte[0], null));
+        mockMvc.perform(get("/account").sessionAttr("token", "expired-jwt"))
+                .andExpect(redirectedUrl("/login?error=true"));
+    }
+
 }

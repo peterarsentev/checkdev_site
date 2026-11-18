@@ -18,7 +18,7 @@ import java.util.Optional;
 @AllArgsConstructor
 public class NotificationService {
 
-    private final EurekaUriProvider uriProvider;
+    private final ServiceUriProvider uriProvider;
     private static final String SERVICE_ID = "notification";
 
     public void addSubscribeCategory(String token, int userId, int categoryId) {

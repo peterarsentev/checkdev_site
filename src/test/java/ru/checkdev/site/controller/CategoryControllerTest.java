@@ -13,7 +13,7 @@ import ru.checkdev.site.dto.CategoryDTO;
 import ru.checkdev.site.dto.UserInfoDTO;
 import ru.checkdev.site.service.AuthService;
 import ru.checkdev.site.service.CategoriesService;
-import ru.checkdev.site.service.EurekaUriProvider;
+import ru.checkdev.site.service.ServiceUriProvider;
 
 import java.util.List;
 
@@ -41,7 +41,7 @@ class CategoryControllerTest {
     @MockBean
     private AuthService authService;
     @MockBean
-    private EurekaUriProvider uriProvider;
+    private ServiceUriProvider uriProvider;
 
     @Test
     void whenGetCreateFormThenReturnViewCrateForm() throws Exception {

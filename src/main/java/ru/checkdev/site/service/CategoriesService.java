@@ -22,7 +22,7 @@ public class CategoriesService {
 
     private final TopicsService topicsService;
     private final InterviewsService interviewsService;
-    private final EurekaUriProvider uriProvider;
+    private final ServiceUriProvider uriProvider;
     private static final String SERVICE_ID = "desc";
     private static final String DIRECT_SINGLE = "/category/";
     private static final String DIRECT_MULTIPLE = "/categories/";

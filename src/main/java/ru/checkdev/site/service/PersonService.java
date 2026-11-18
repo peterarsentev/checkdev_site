@@ -27,7 +27,7 @@ public class PersonService {
     private static final String URL_PERSON_CURRENT = "/person/current";
     private static final String URL_PERSON_UPDATE = "/person/updateMultipart";
     private final WebClientAuthCall webClientAuthCall;
-    private final EurekaUriProvider uriProvider;
+    private final ServiceUriProvider uriProvider;
 
     /**
      * Метод получает модель PersonDTO по токену.

@@ -21,7 +21,9 @@ public class RestAuthCall {
     private final String url;
 
     public String get() {
-        var restTemplate = new RestTemplate();
+        var restTemplate = new org.springframework.boot.web.client.RestTemplateBuilder()
+                .setConnectTimeout(java.time.Duration.ofSeconds(2))
+                .setReadTimeout(java.time.Duration.ofSeconds(3)).build();
         var headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
         return restTemplate.exchange(url, HttpMethod.GET,

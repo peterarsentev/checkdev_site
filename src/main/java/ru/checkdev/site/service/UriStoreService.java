@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class UriStoreService {
 
-    private final EurekaUriProvider uriProvider;
+    private final ServiceUriProvider uriProvider;
 
 
 }

@@ -13,7 +13,7 @@ import ru.checkdev.site.dto.*;
 import ru.checkdev.site.enums.InterviewMode;
 import ru.checkdev.site.enums.StatusInterview;
 import ru.checkdev.site.service.*;
-import ru.checkdev.site.service.EurekaUriProvider;
+import ru.checkdev.site.service.ServiceUriProvider;
 
 import java.sql.Timestamp;
 import java.util.*;
@@ -48,7 +48,7 @@ public class InterviewsControllerTest {
     @MockBean
     private NotificationService notificationService;
     @MockBean
-    private EurekaUriProvider uriProvider;
+    private ServiceUriProvider uriProvider;
 
     @Test
     public void whenShowAllInterviews() throws Exception {

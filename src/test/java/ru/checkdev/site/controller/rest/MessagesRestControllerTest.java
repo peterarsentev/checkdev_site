@@ -7,7 +7,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
 import ru.checkdev.site.SiteSrv;
-import ru.checkdev.site.service.EurekaUriProvider;
+import ru.checkdev.site.service.ServiceUriProvider;
 import ru.checkdev.site.service.MessageService;
 
 import static org.mockito.Mockito.times;
@@ -26,7 +26,7 @@ public class MessagesRestControllerTest {
     private MessageService messageService;
 
     @MockBean
-    private EurekaUriProvider uriProvider;
+    private ServiceUriProvider uriProvider;
 
     @Test
     public void testDeleteMessage() throws Exception {

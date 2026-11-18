@@ -1,7 +1,6 @@
 package ru.checkdev.site.service;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.cloud.client.discovery.DiscoveryClient;
 import ru.checkdev.site.dto.*;
 
 import java.util.List;
@@ -20,8 +19,8 @@ import static org.mockito.Mockito.when;
 class InterviewServiceTest {
 
     private final ProfilesService profilesService = mock(ProfilesService.class);
-    private final EurekaUriProvider uriProvider =
-            new EurekaUriProvider(mock(DiscoveryClient.class));
+    private final ServiceUriProvider uriProvider =
+            new ServiceUriProvider();
     private final InterviewService interviewService =
             new InterviewService(profilesService, uriProvider);
 

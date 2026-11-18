@@ -31,7 +31,7 @@ public class WisherServiceWebClient implements WisherService {
     private static final String DIRECT_SINGLE = "/wisher/";
     private static final String DIRECT_MULTIPLE = "/wishers/";
 
-    public WisherServiceWebClient(EurekaUriProvider uriProvider) {
+    public WisherServiceWebClient(ServiceUriProvider uriProvider) {
         this.webClientWisher = WebClient.create(uriProvider.getUri(SERVICE_ID));
     }
 

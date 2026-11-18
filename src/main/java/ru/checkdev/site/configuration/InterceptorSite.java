@@ -38,12 +38,16 @@ public class InterceptorSite implements HandlerInterceptor {
     }
 
     private UserInfoDTO getUserInfo(HttpServletRequest request) {
-        var token = (String) request.getSession().getAttribute("token");
+        var session = request.getSession(false);
+        var token = session == null ? null : (String) session.getAttribute("token");
         if (token == null) {
             return null;
         }
         try {
             return authService.userInfo(token);
+        } catch (org.springframework.web.client.HttpClientErrorException.Unauthorized exception) {
+            session.removeAttribute("token");
+            return null;
         } catch (Exception e) {
             log.error("UserInfo data available. {}", e.getMessage());
             return null;

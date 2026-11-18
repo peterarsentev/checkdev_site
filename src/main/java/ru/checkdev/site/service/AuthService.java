@@ -6,6 +6,13 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import ru.checkdev.site.dto.Role;
+import java.util.ArrayList;
 import ru.checkdev.site.dto.ProfileDTO;
 import ru.checkdev.site.dto.UserInfoDTO;
 import ru.checkdev.site.util.RestAuthCall;
@@ -17,30 +24,39 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class AuthService {
 
-    private final EurekaUriProvider uriProvider;
+    private final ServiceUriProvider uriProvider;
+    private final RestTemplate authRestTemplate;
     private static final String SERVICE_ID = "auth";
 
     public UserInfoDTO userInfo(String token) throws JsonProcessingException {
-        ObjectMapper mapper = new ObjectMapper();
-        return mapper.readValue(new RestAuthCall(String
-                .format("%s/person/current", uriProvider.getUri(SERVICE_ID))
-        ).get(token), UserInfoDTO.class);
+        var headers = new HttpHeaders();
+        headers.setBearerAuth(token);
+        var response = authRestTemplate.exchange(uriProvider.getUri(SERVICE_ID) + "/user",
+                HttpMethod.GET, new HttpEntity<>(headers), String.class);
+        var body = new ObjectMapper().readTree(response.getBody());
+        var user = new UserInfoDTO();
+        user.setId(body.path("id").asInt());
+        user.setUsername(body.path("username").asText());
+        user.setEmail(body.path("email").asText());
+        var roles = new ArrayList<Role>();
+        body.path("roles").forEach(role -> roles.add(new Role(0, role.asText())));
+        user.setRoles(roles);
+        return user;
     }
 
     public String token(Map<String, String> params) throws JsonProcessingException {
-        ObjectMapper mapper = new ObjectMapper();
-        String result = "";
         try {
-            String format = String
-                    .format("%s/oauth/token", uriProvider.getUri(SERVICE_ID));
-            result = mapper.readTree(
-                    new RestAuthCall(format)
-                            .token(params)
-            ).get("access_token").asText();
-        } catch (Exception e) {
-            log.error("Get token from service Auth error: {}", e.getMessage());
+            var response = authRestTemplate.postForObject(uriProvider.getUri(SERVICE_ID) + "/login",
+                    params, String.class);
+            return new ObjectMapper().readTree(response).path("access_token").asText();
+        } catch (HttpClientErrorException.Unauthorized exception) {
+            return "";
         }
-        return result;
+    }
+
+    public void register(String username, String email, String password, boolean privacy) {
+        authRestTemplate.postForEntity(uriProvider.getUri(SERVICE_ID) + "/registration",
+                Map.of("username", username, "email", email, "password", password, "privacy", privacy), String.class);
     }
 
     /**

@@ -1,68 +1,17 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html" lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <!-- favicon -->
-    <link rel="icon" type="image/svg+xml" href="/img/icons/svg/check-double-solid_dark.svg">
-
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <!--<meta name="viewport" content="width=device-width, initial-scale=1">-->
-    <meta name="description" content="CheckDev - пробные собеседования в IT.">
-    <title>Войти</title>
-
-    <!-- Required meta tags -->
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <!-- fontawesome-free-6.3.0-web -->
-    <link th:href="@{/webjars/font-awesome/6.3.0/css/all.min.css}" rel="stylesheet">
-    <!-- Bootstrap 5.3.2 -->
-    <link th:href="@{/webjars/bootstrap/5.3.2/css/bootstrap.min.css}" rel="stylesheet">
-    <script th:src="@{/webjars/bootstrap/5.3.2/js/bootstrap.min.js}"></script>
-    <!-- Popper.js 2.11.7 -->
-    <script th:src="@{/webjars/popper.js/2.11.7/umd/popper.js}"></script>
-    <!-- Jquery.js 3.7.1 -->
-    <script th:src="@{/webjars/jquery/3.7.1/jquery.min.js}"></script>
-    <!-- Summernote 0.8.10 -->
-    <link th:href="@{/webjars/summernote/0.8.10/summernote-lite.css}" rel="stylesheet">
-    <script th:src="@{/webjars/summernote/0.8.10/summernote-lite.js}"></script>
-    <script th:src="@{/webjars/summernote/0.8.10/lang/summernote-ru-RU.js}"></script>
-</head>
-<body>
-
-<div th:insert="fragments/header :: header"></div>
-<div class="container">
-    <div class="row">
-        <div class="cell">
-            <div th:if="${not #lists.isEmpty(errorMessage)}" class="alert alert-danger" role="alert">
-                <span th:text="${errorMessage}"></span>
-            </div>
-            <form th:action="@{/signIn}" method="post">
-                <input type="hidden" class="form-control mb-3 mt-2" id="redirectUri"
-                       name="redirectUri" th:value="${redirectUri}">
-                <input type="hidden" class="form-control mb-3 mt-2" id="topicId"
-                       name="topicId" th:value="${topicId}">
-                <input type="hidden" class="form-control mb-3 mt-2" id="interviewId"
-                       name="interviewId" th:value="${interviewId}">
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" class="form-control" id="email"
-                           name="email"
-                           aria-describedby="emailHelp" placeholder="Введите email">
-                </div>
-                <div class="form-group pb-3">
-                    <label for="password">Пароль</label>
-                    <input class="form-control" id="password" name="password"
-                           placeholder="Password" type="password">
-                </div>
-                <div class="form-group">
-                    <button class="btn btn-primary" type="submit">Войти</button>
-                    <a class="btn btn-primary" th:href="@{/registration}">Регистрация </a>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-<div th:insert="fragments/footer :: footer"></div>
-</body>
-</html>
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Войти — CheckDev</title><link rel="stylesheet" th:href="@{/css/checkdev.css(v=2)}"></head>
+<body class="cd-page"><div th:replace="fragments/header :: header"></div>
+<main id="main" class="cd-wrap cd-auth">
+    <div th:replace="fragments/auth-story :: story"></div>
+    <section class="cd-auth-form" aria-labelledby="login-title"><div class="cd-eyebrow" style="margin-bottom:17px">Продолжим практику</div><h1 id="login-title">Рады видеть вас снова</h1><p class="cd-muted">Войдите в аккаунт — следующий шаг уже рядом.</p>
+        <div th:if="${errorMessage != null}" class="cd-message" role="alert" th:text="${errorMessage}"></div>
+        <div th:if="${param.registered != null}" class="cd-message cd-message-success" role="status">Регистрация завершена. Войдите с вашим email и паролем.</div>
+        <form th:action="@{/signIn}" method="post">
+            <input type="hidden" name="redirectUri" th:value="${redirectUri}"><input type="hidden" name="topicId" th:value="${topicId}"><input type="hidden" name="interviewId" th:value="${interviewId}">
+            <div class="cd-field"><label for="email">Email</label><input class="cd-input" id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email" maxlength="254"></div>
+            <div class="cd-field"><label for="password">Пароль</label><div class="cd-password"><input class="cd-input" id="password" name="password" type="password" placeholder="Введите пароль" required autocomplete="current-password"><button class="cd-password-toggle" type="button" data-password-toggle="password" aria-label="Показать пароль" aria-pressed="false" aria-controls="password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+            <button class="cd-btn cd-submit" type="submit">Войти <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="cd-form-switch">Ещё нет аккаунта? <a th:href="@{/registration}">Регистрация</a></p>
+    </section>
+</main><div th:replace="fragments/footer :: footer"></div></body></html>

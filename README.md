@@ -1,5 +1,22 @@
 ## checkdev_site
 
+### Проверка регистрации и входа с JWT API auth
+
+Нужны Java 21, Maven и запущенный `auth` на `http://localhost:9900`. В корне `checkdev_site` выполните:
+
+```powershell
+mvn spring-boot:run
+```
+
+Откройте `http://localhost:8080/registration`, заполните имя, email, пароль и согласие на обработку данных. Site отправит JSON в `POST /registration` auth и перенаправит на вход. Введите те же email и пароль на `http://localhost:8080/login`. После входа откроется `/account` с именем, email и ID, полученными из `GET /user` auth.
+
+Вход site вызывает `POST /login` auth. JWT хранится только в серверной HTTP-сессии site и передается в auth как Bearer; форма и cookie сессии относятся к site. Auth остается API без формы и сессии. При истекшем JWT нужно войти заново. Выход из site очищает его сессию.
+
+Проверьте повторную регистрацию (сообщение о занятом email), неправильный пароль (ошибка входа), успешный вход и выход (страница `/account` снова перенаправляет на вход). Для этого сценария и открытия главной достаточно site и auth. Статистика generator с главной удалена; недоступность категорий и собеседований не приводит к ошибке всей страницы. Остальные разделы требуют соответствующие сервисы. Сервис уведомлений для регистрации не нужен.
+
+Если auth работает по другому адресу, задайте `AUTH_URL`; порт site можно переопределить через `SERVER_PORT`. Тесты сценария: `mvn "-Dtest=LoginControllerTest,AuthServiceTest" test`.
+
+
 ### Описание проекта
 
 `checkdev_site` — это **веб-интерфейс** и **gateway** всей экосистемы **CheckDev**.
@@ -17,7 +34,7 @@
 ### Основные возможности
 
 * **Единый UI** для всей платформы.
-* **Интеграция со всеми микросервисами** через WebClient и Eureka.
+* **Интеграция со всеми микросервисами** через HTTP-клиенты с адресами из настроек.
 * **Регистрация и вход** пользователей.
 * **Просмотр и фильтрация интервью, категорий, тем, откликов.**
 * **Работа с уведомлениями** и внутренними сообщениями.
@@ -76,7 +93,7 @@ ru.checkdev.site/
 │   └── StatusInterview.java
 ├── service/                                # Бизнес-логика UI-клиента
 │   ├── AuthService.java
-│   ├── EurekaUriProvider.java
+│   ├── ServiceUriProvider.java
 │   ├── FeedbackServiceWebClient.java
 │   ├── WisherServiceWebClient.java
 │   ├── NotificationService.java
@@ -101,7 +118,6 @@ ru.checkdev.site/
 | **Spring MVC + Thymeleaf** | Отрисовка страниц                    |
 | **Spring WebClient**       | REST-взаимодействие с микросервисами |
 | **Spring Security**        | Аутентификация и авторизация         |
-| **Eureka Client**          | Сервис-дискавери                     |
 | **Liquibase**              | Миграции базы данных                 |
 | **PostgreSQL**             | Основная БД                          |
 | **Maven**                  | Система сборки                       |
@@ -124,8 +140,6 @@ spring.datasource.password=postgres
 spring.jpa.hibernate.ddl-auto=validate
 spring.liquibase.change-log=classpath:db/db.changelog-master.xml
 
-# Eureka discovery
-eureka.client.service-url.defaultZone=http://localhost:9009/eureka
 
 # Сервисы CheckDev
 checkdev.auth.url=http://localhost:9010
@@ -181,9 +195,8 @@ checkdev.mock.url=http://localhost:9013
 | **checkdev_generator**    | 9012 | Вакансии и статистика     |
 | **checkdev_mock**         | 9013 | Заглушка для тестирования |
 | **checkdev_notification** | 9014 | Уведомления и Telegram    |
-| **cd_eureka**             | 9009 | Сервис-дискавери          |
 
-Все взаимодействия выполняются через `EurekaUriProvider` и `WebClient`.
+Все взаимодействия выполняются через `ServiceUriProvider` и `WebClient`.
 
 
 ### Как запустить проект локально

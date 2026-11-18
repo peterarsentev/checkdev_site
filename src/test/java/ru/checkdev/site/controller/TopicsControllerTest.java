@@ -37,7 +37,7 @@ public class TopicsControllerTest {
     @MockBean
     private NotificationService notifications;
     @MockBean
-    private EurekaUriProvider uriProvider;
+    private ServiceUriProvider uriProvider;
 
     @Test
     void whenShowTopicsCategoryEmptyThenRedirect() throws Exception {

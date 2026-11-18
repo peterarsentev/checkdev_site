@@ -16,7 +16,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class FilterService {
 
-    private final EurekaUriProvider uriProvider;
+    private final ServiceUriProvider uriProvider;
     private static final String SERVICE_ID = "mock";
     private static final String DIRECT = "/filter/";
 

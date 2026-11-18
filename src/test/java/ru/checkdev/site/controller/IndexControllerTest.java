@@ -11,7 +11,7 @@ import ru.checkdev.site.domain.Breadcrumb;
 import ru.checkdev.site.domain.VacancyStatistic;
 import ru.checkdev.site.dto.*;
 import ru.checkdev.site.service.*;
-import ru.checkdev.site.service.EurekaUriProvider;
+import ru.checkdev.site.service.ServiceUriProvider;
 
 import java.time.LocalDateTime;
 import java.util.Calendar;
@@ -48,7 +48,7 @@ class IndexControllerTest {
     @MockBean
     private VacancyStatisticService vacancyStatisticService;
     @MockBean
-    private EurekaUriProvider uriProvider;
+    private ServiceUriProvider uriProvider;
 
     @Test
     void injectedNotNull() {
@@ -115,14 +115,24 @@ class IndexControllerTest {
         mockMvc.perform(get("/index/")
                         .sessionAttr("token", token))
                 .andDo(print()).andExpectAll(
-                        model().attribute("authService", authService),
                         model().attribute("categories", listCat),
                         model().attribute("breadcrumbs", listBread),
                         model().attribute("topicsLiteMap", Collections.emptyMap()),
                         model().attribute("new_interviews", listInterviews),
-                        model().attribute("vacancyStatistic", vacancyStatisticList),
-                        model().attribute("vacancyStatisticLastUpdateDate", "22.04.2024 12:00"),
-                        model().attribute("vacancyStatisticNextUpdateDate", "23.04.2024 12:00"),
                         view().name("index"));
     }
+    @Test
+    void homepageWorksWhenOtherServicesAreOfflineAndNeverCallsGenerator() throws Exception {
+        when(categoriesService.getMostPopular()).thenThrow(new org.springframework.web.client.ResourceAccessException("offline"));
+        when(topicsService.getAllTopicLiteDTO()).thenThrow(new org.springframework.web.client.ResourceAccessException("offline"));
+        when(interviewsService.getLast()).thenThrow(new org.springframework.web.client.ResourceAccessException("offline"));
+        var result = mockMvc.perform(get("/"))
+                .andExpect(status().isOk()).andExpect(view().name("index"))
+                .andExpect(model().attribute("categoriesUnavailable", true))
+                .andExpect(model().attribute("interviewsUnavailable", true)).andReturn();
+        assertThat(result.getResponse().getContentAsString()).contains("Создать аккаунт", "Войти")
+                .doesNotContain("Аналитика рынка", "statistic/get");
+        org.mockito.Mockito.verifyNoInteractions(vacancyStatisticService);
+    }
+
 }

@@ -19,7 +19,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class VacancyStatisticService {
 
-    private final EurekaUriProvider uriProvider;
+    private final ServiceUriProvider uriProvider;
     private static final String SERVICE_ID = "generator";
     private static final String DIRECT = "/statistic/";
 

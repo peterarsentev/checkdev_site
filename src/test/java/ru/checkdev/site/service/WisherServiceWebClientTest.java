@@ -56,7 +56,7 @@ class WisherServiceWebClientTest {
     @MockBean
     private NotificationService notificationService;
     @MockBean
-    private EurekaUriProvider uriProvider;
+    private ServiceUriProvider uriProvider;
 
     private WisherServiceWebClient wisherService;
 

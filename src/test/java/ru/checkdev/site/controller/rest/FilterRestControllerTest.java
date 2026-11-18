@@ -10,7 +10,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import ru.checkdev.site.SiteSrv;
 import ru.checkdev.site.dto.FilterDTO;
-import ru.checkdev.site.service.EurekaUriProvider;
+import ru.checkdev.site.service.ServiceUriProvider;
 import ru.checkdev.site.service.FilterService;
 
 import static org.mockito.Mockito.when;
@@ -33,7 +33,7 @@ public class FilterRestControllerTest {
     private FilterService filterService;
 
     @MockBean
-    private EurekaUriProvider uriProvider;
+    private ServiceUriProvider uriProvider;
 
     @Test
     public void whenGetByUserId() throws Exception {

@@ -10,7 +10,7 @@ import ru.checkdev.site.SiteSrv;
 import ru.checkdev.site.domain.Breadcrumb;
 import ru.checkdev.site.dto.*;
 import ru.checkdev.site.service.AuthService;
-import ru.checkdev.site.service.EurekaUriProvider;
+import ru.checkdev.site.service.ServiceUriProvider;
 import ru.checkdev.site.service.NotificationService;
 import ru.checkdev.site.service.TopicsService;
 
@@ -38,7 +38,7 @@ public class TopicControllerTest {
     @MockBean
     private NotificationService notifications;
     @MockBean
-    private EurekaUriProvider uriProvider;
+    private ServiceUriProvider uriProvider;
 
     @Test
     public void whenShowDetails() throws Exception {

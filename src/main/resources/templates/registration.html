@@ -1,54 +1,17 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html" lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <!--<meta name="viewport" content="width=device-width, initial-scale=1">-->
-    <meta name="description" content="CheckDev - пробные собеседования в IT.">
-    <title>Регистрация</title>
-
-    <!-- favicon -->
-    <link rel="icon" type="image/svg+xml" href="/img/icons/svg/check-double-solid_dark.svg">
-
-    <!-- Required meta tags -->
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <!-- fontawesome-free-6.3.0-web -->
-    <link th:href="@{/webjars/font-awesome/6.3.0/css/all.min.css}" rel="stylesheet">
-    <!-- Bootstrap 5.3.2 -->
-    <link th:href="@{/webjars/bootstrap/5.3.2/css/bootstrap.min.css}" rel="stylesheet">
-    <script th:src="@{/webjars/bootstrap/5.3.2/js/bootstrap.min.js}"></script>
-    <!-- Popper.js 2.11.7 -->
-    <script th:src="@{/webjars/popper.js/2.11.7/umd/popper.js}"></script>
-    <!-- Jquery.js 3.7.1 -->
-    <script th:src="@{/webjars/jquery/3.7.1/jquery.min.js}"></script>
-    <!-- Summernote 0.8.10 -->
-    <link th:href="@{/webjars/summernote/0.8.10/summernote-lite.css}" rel="stylesheet">
-    <script th:src="@{/webjars/summernote/0.8.10/summernote-lite.js}"></script>
-    <script th:src="@{/webjars/summernote/0.8.10/lang/summernote-ru-RU.js}"></script>
-</head>
-<body>
-<div th:insert="fragments/header :: header"></div>
-<div class="container">
-    <div class="d-flex justify-content-center align-items-center h-100">
-        <div class="card mb-3" style="width: 35rem;">
-            <div class="card-header">
-                Как получить доступ?
-            </div>
-            <div class="card-body">
-                <p class="card-text">В проекте CheckDev мы активно используем телеграм.</p>
-                <p class="card-text">
-                    Чтобы получить доступ на платформу, добавьте бота @checkdev_bot<br>
-                </p>
-                <p class="card-text">
-                    Команда CheckDev.
-                </p>
-                <a target="_blank" th:href="@{'https://t.me/'+${botUserName}}" class="btn btn-primary">Открыть
-                    телеграм бота</a>
-            </div>
-        </div>
-    </div>
-</div>
-<div th:insert="fragments/footer :: footer"></div>
-</body>
-</html>
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Регистрация — CheckDev</title><link rel="stylesheet" th:href="@{/css/checkdev.css(v=2)}"></head>
+<body class="cd-page"><div th:replace="fragments/header :: header"></div>
+<main id="main" class="cd-wrap cd-auth">
+    <div th:replace="fragments/auth-story :: story"></div>
+    <section class="cd-auth-form" aria-labelledby="registration-title"><div class="cd-eyebrow" style="margin-bottom:17px">Начните с простого</div><h1 id="registration-title">Давайте знакомиться</h1><p class="cd-muted">Создайте аккаунт для вашей следующей практики.</p>
+        <div th:if="${errorMessage != null}" class="cd-message" role="alert" th:text="${errorMessage}"></div>
+        <form th:action="@{/registration}" method="post">
+            <div class="cd-field"><label for="username">Как вас зовут?</label><input class="cd-input" id="username" name="username" th:value="${username}" placeholder="Ваше имя" required maxlength="100" autocomplete="name"></div>
+            <div class="cd-field"><label for="email">Email</label><input class="cd-input" id="email" name="email" type="email" th:value="${email}" placeholder="you@example.com" required maxlength="254" autocomplete="email"></div>
+            <div class="cd-field"><label for="password">Пароль</label><div class="cd-password"><input class="cd-input" id="password" name="password" type="password" placeholder="Придумайте пароль" required minlength="8" maxlength="72" autocomplete="new-password" aria-describedby="password-hint"><button class="cd-password-toggle" type="button" data-password-toggle="password" aria-label="Показать пароль" aria-pressed="false" aria-controls="password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div><small id="password-hint">8–72 символа, не более 72 байт UTF-8.</small></div>
+            <label class="cd-check"><input type="checkbox" name="privacy" value="true" required><span>Согласен на обработку данных</span></label>
+            <button class="cd-btn cd-submit" type="submit">Зарегистрироваться <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="cd-form-switch">Уже с нами? <a th:href="@{/login}">Войти в аккаунт</a></p>
+    </section>
+</main><div th:replace="fragments/footer :: footer"></div></body></html>
