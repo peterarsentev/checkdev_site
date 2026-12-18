@@ -7,6 +7,7 @@ import org.apache.commons.text.StringEscapeUtils;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import ru.checkdev.site.domain.VacancyURL;
 import ru.checkdev.site.dto.*;
@@ -109,16 +110,20 @@ public class InterviewController {
                           HttpServletRequest req) throws JsonProcessingException {
         var token = getToken(req);
         var interview = interviewService.getById(token, interviewId);
-        var userInfo = authService.userInfo(token);
-        var isAuthor = interviewService.isAuthor(userInfo, interview);
+        UserInfoDTO userInfo = null;
+        try {
+            userInfo =  authService.userInfo(token);
+        } catch (HttpClientErrorException.Unauthorized ignored) {
+        }
+        var isAuthor = userInfo != null && interviewService.isAuthor(userInfo, interview);
         var wishers = wisherService.getAllWisherDtoByInterviewId(token, String.valueOf(interview.getId()));
-        var isWisher = wisherService.isWisher(userInfo.getId(), interview.getId(), wishers);
+        var isWisher = userInfo != null && wisherService.isWisher(userInfo.getId(), interview.getId(), wishers);
         var statisticMap = wisherService.getInterviewStatistic(wishers);
         var wishersDetail = interviewService.getAllWisherDetail(wishers);
         boolean isDismissed = wisherService.isDismissed(interviewId, wishers);
         var topicLiteDTO = topicsService.getTopicLiteDTOById(interview.getTopicId()).orElse(new TopicLiteDTO());
         topicLiteDTO.setText(StringEscapeUtils.unescapeHtml4(topicLiteDTO.getText()));
-        boolean isUserDismissed = wisherService.isUserDismissed(interviewId, userInfo.getId(), wishers);
+        boolean isUserDismissed =  userInfo != null && wisherService.isUserDismissed(interviewId, userInfo.getId(), wishers);
         var feedbacks = feedbackService.findByInterviewId(interview.getId());
         var feedbackMap = feedbackService.feedbackDTOSToMap(feedbacks);
         model.addAttribute("authService", authService);
@@ -136,7 +141,7 @@ public class InterviewController {
         model.addAttribute("topicLiteDTO", topicLiteDTO);
         model.addAttribute("isUserDismissed", isUserDismissed);
         model.addAttribute("feedbackMap", feedbackMap);
-        if (token != null) {
+        if (token != null && userInfo != null) {
             model.addAttribute("innerMessages",
                     notifications.findBotMessageByUserId(token, userInfo.getId()));
         }
